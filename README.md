@@ -77,3 +77,8 @@ that hook on when gitleaks is installed).
 ## License
 
 MIT. See `LICENSE`.
+
+## Documentation
+
+- Human guide index: [docs/README.md](docs/README.md) and [obsidian/README.md](obsidian/README.md)
+- Agent entry point: [AGENTS.md](AGENTS.md) and [docs/agents/architecture.md](docs/agents/architecture.md)
