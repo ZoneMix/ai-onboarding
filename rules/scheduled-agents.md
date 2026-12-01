@@ -16,6 +16,9 @@ For headless runs (cron, launchd, CI) such as nightly code review, PR review or 
   if they don't match. A run that can't prove it read everything gets retried.
 - **Keep state outside the model.** Reviewed SHAs and carried-over items live in a JSON file
   the wrapper validates, so a failed run is simply redone.
+- **Run isolated in Rex and git worktrees.** Headless runs launch in their own detached Rex
+  session and dedicated git worktree (never `tmux`, never `herdr`, never the human's active
+  checkout) and clean up when done.
 - **Bound the run:** a time limit, a hard stop before maintenance windows, and a lock so two
   runs never overlap on the same repo or host.
 - **Never print secrets.** Redact anything that looks like one; skip steps that need a

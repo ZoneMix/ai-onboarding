@@ -34,7 +34,7 @@ instruction-file layout. This file is your entry point. Read it top to bottom, t
 - **hooks**: runs the hook tests, then installs the hooks to `~/.local/bin/claude-*`.
 - **settings**: merges deny rules and hook wiring into `~/.claude/settings.json`. Existing
   keys are kept; deny rules and hooks are unioned. Needs the hooks.
-- **skills**: copies the coding skills to `~/.claude/skills/`: `pr-review`, `lean-audit`
+- **skills**: copies the coding skills to `~/.claude/skills/` (or `--skills-dir <dir>`, such as `~/.agents/skills/`): `pr-review`, `lean-audit`
   and `instruction-audit`.
 - **obsidian**: copies the vault skills (`obsidian-vault`, `obsidian-vault-restructure`,
   `obsidian-markdown-lint`, `build-study-guide`) and the `/vault-map` and `/backlinks`
@@ -79,14 +79,13 @@ The rules cover the whole loop, and are worth reading in this order:
 5. `obsidian.md`: an Obsidian vault as long-term memory shared by every agent.
 
 The rest (`communication`, `autonomy`, `code`, `git`, `shell`, `security`, `deploy`,
-`accessibility`, `writing-and-design`, `instruction-files`, `multi-agent`) apply throughout.
+`accessibility`, `writing-and-design`, `instruction-files`, `terminal-and-rex`, `multi-agent`) apply throughout.
 
-## Other agents
+## Other agents and skill packs
 
-`AGENTS.md` is the shared format: Codex, Cursor and others read it directly. For an agent that
-reads its own file instead (for example `GEMINI.md`), make that file a pointer to `AGENTS.md`
-rather than a copy. The hooks and settings are Claude Code specific; for other agents, the
-rules in `rules/` still apply as prose.
+`AGENTS.md` is the shared format: Claude Code (`@AGENTS.md` shim), Codex, Antigravity (AGY / Gemini), and Cursor all read it. Never create per-repo `GEMINI.md` copies; Antigravity reads its user-global `~/.gemini/GEMINI.md` plus each repo's `AGENTS.md`. Use `--skills-dir ~/.agents/skills` when installing skills for Codex or Antigravity. The hooks and settings are Claude Code specific; for other agents, the rules in `rules/` still apply as prose.
+
+See `docs/MULTI_AGENT_ARCHITECTURE.md` for Rex, [Agent Desk](https://github.com/ZoneMix/agent-desk), and bot-fleet coordination, and `docs/AGENT_SKILLS_STACK.md` for layering `mattpocock/skills` and `pstack` on top of `ai-onboarding`.
 
 ## Changing this repo
 

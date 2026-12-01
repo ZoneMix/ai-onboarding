@@ -29,6 +29,11 @@ constraints. Each rule says why, or points at the code that enforces it.>
 <How a change reaches production, and which steps need a human go-ahead. Leave this out if the
 project doesn't deploy.>
 
+## Documentation
+
+- Human guides: `README.md` and `docs/`
+- Agent references: `docs/agents/` (run `/setup-matt-pocock-skills` to wire issue tracking and domain docs)
+
 ## Gotchas
 
 <Things that have bitten someone before.>

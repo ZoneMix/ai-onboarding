@@ -6,6 +6,7 @@ set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CLAUDE_DIR="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
+SKILLS_DIR="${SKILLS_DIR:-$CLAUDE_DIR/skills}"
 HOOK_DEST="${HOOK_DEST:-$HOME/.local/bin}"
 STAMP="$(date +%Y%m%d-%H%M%S)"
 DRY_RUN=0
@@ -145,6 +146,7 @@ parse_args() {
       --vault) shift; VAULT_DIR="${1:-}"; is_selected obsidian || SELECTED="$SELECTED obsidian" ;;
       --work-vault) shift; WORK_VAULT_DIR="${1:-}"; is_selected obsidian || SELECTED="$SELECTED obsidian" ;;
       --project) shift; PROJECT_DIR="${1:-}"; is_selected project || SELECTED="$SELECTED project" ;;
+      --skills-dir) shift; SKILLS_DIR="${1:-}"; SKILLS_DIR="${SKILLS_DIR/#\~/$HOME}" ;;
       --list) list_components plain; exit 0 ;;
       --explore) shift; is_component "${1:-}" || { warn "unknown item: ${1:-}"; exit 2; }; explore "$1"; exit 0 ;;
       --dry-run) DRY_RUN=1 ;;

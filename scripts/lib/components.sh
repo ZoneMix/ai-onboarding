@@ -1,6 +1,6 @@
 # shellcheck shell=bash
 # components.sh: what setup.sh can import, and how. Sourced, not run. Bash 3.2 compatible.
-# Globals read: REPO, CLAUDE_DIR, HOOK_DEST, PROJECT_DIR, VAULT_DIR, WORK_VAULT_DIR, DRY_RUN, ASSUME_YES.
+# Globals read: REPO, CLAUDE_DIR, SKILLS_DIR, HOOK_DEST, PROJECT_DIR, VAULT_DIR, WORK_VAULT_DIR, DRY_RUN, ASSUME_YES.
 
 # shellcheck disable=SC2034  # read by setup.sh, which sources this file
 COMPONENT_IDS="rules instructions hooks settings skills obsidian project"
@@ -144,7 +144,7 @@ install_skill_set() {  # install_skill_set "names": ask per skill, then copy it 
   local name
   for name in $1; do
     ask_yn "  Install skill '$name'?" y || { say "  skipped    $name"; continue; }
-    place_tree "$REPO/skills/$name" "$CLAUDE_DIR/skills/$name" || return 1
+    place_tree "$REPO/skills/$name" "$SKILLS_DIR/$name" || return 1
   done
 }
 

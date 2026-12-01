@@ -9,6 +9,7 @@ Options (for agents, scripts, or people who know what they want):
   --project DIR      Also set up AGENTS.md, CLAUDE.md and the GitHub kit in DIR
   --vault DIR        Also create or fill in the life vault (Obsidian) in DIR
   --work-vault DIR   Also create or fill in the work vault (type-based) in DIR
+  --skills-dir DIR   Install skills to DIR instead of ~/.claude/skills (e.g. ~/.agents/skills)
   --list             List the items and exit
   --explore NAME     Describe one item and list its files, then exit
   --dry-run          Show what would change, change nothing
@@ -21,12 +22,13 @@ Items: rules, instructions, hooks, settings, skills, obsidian, project
 Defaults are safe: an existing CLAUDE.md is kept and ours is saved next to it, every replaced
 file gets a timestamped .bak copy, and settings are merged, never overwritten.
 
-Environment: CLAUDE_CONFIG_DIR (default ~/.claude), HOOK_DEST (default ~/.local/bin).
+Environment: CLAUDE_CONFIG_DIR (default ~/.claude), SKILLS_DIR (default $CLAUDE_CONFIG_DIR/skills), HOOK_DEST (default ~/.local/bin).
 
 Examples:
   ./setup.sh
   ./setup.sh --all --dry-run
   ./setup.sh --only rules,hooks,settings --yes
+  ./setup.sh --only skills --skills-dir ~/.agents/skills --yes
   ./setup.sh --project ~/code/my-app
   ./setup.sh --only obsidian --vault ~/Documents/Vault
   ./setup.sh --only obsidian --vault ~/Documents/Life --work-vault ~/Documents/Work

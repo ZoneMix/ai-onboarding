@@ -8,16 +8,16 @@
   },
   "promptDelete": false,
   "alwaysUpdateLinks": true,
-  "newFileLocation": "root",
+  "newFileLocation": "current",
   "newLinkFormat": "absolute",
   "attachmentFolderPath": "_obsidian/attachments",
   "showUnsupportedFiles": true,
-  "useMarkdownLinks": true,
+  "useMarkdownLinks": false,
   "showLineNumber": false,
   "rightToLeft": false,
   "vimMode": true,
   "userIgnoreFilters": [
-    "99 - Meta/",
+    "_agents/",
     "_obsidian/"
   ]
 }

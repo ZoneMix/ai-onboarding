@@ -12,5 +12,7 @@
 - **Merge locally with `--no-ff`** when you merge yourself, so the branch stays visible in
   history, then push to a branch that already exists.
 - **Multi-line messages** use repeated `-m` flags, not a heredoc (see `shell.md`).
+- **No AI attribution trailers.** Never add `Co-Authored-By:` or AI session trailers to commits
+  or pull requests.
 - **One owner per change.** When several agents share a checkout, the owner of a file commits
-  it; others hand findings over instead of committing.
+  it with a path-limited commit; others hand findings over instead of committing.

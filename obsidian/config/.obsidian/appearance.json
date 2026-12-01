@@ -14,5 +14,6 @@
   "interfaceFontFamily": "Atkinson Hyperlegible Next",
   "textFontFamily": "Atkinson Hyperlegible Next",
   "monospaceFontFamily": "JetBrainsMono Nerd Font",
-  "translucency": false
+  "translucency": false,
+  "showRibbon": true
 }

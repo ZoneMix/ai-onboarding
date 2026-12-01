@@ -8,7 +8,8 @@ Terse, durable preferences. Prefer judgment over scaffolding: act, then report.
   of them.
 - Hooks and `permissions.deny` override all prose.
 - In a repo with both files, AGENTS.md is canonical and CLAUDE.md starts with `@AGENTS.md`,
-  adding only Claude-specific notes.
+  adding only Claude-specific notes. Never create per-repo `GEMINI.md` files.
+- Human guides live in `README.md` and `docs/`; deep agent specs live in `docs/agents/`.
 
 ## How I work
 - Autonomous: plan, implement, verify, repeat. Don't ask unless blocked or the action is
@@ -46,12 +47,18 @@ Terse, durable preferences. Prefer judgment over scaffolding: act, then report.
 
 ## Git and GitHub
 - Commit format: `<type>: <description>` (feat, fix, refactor, docs, test, chore, perf, ci).
-- Never `git add -A`: stage specific files. Never amend unless asked. Never force-push.
+- Never `git add -A`: stage specific files and prefer path-limited commits (`git commit -m ... -- <files>`). Never amend unless asked. Never force-push. No AI `Co-Authored-By` or session trailers.
 - Small single-purpose PRs: what, why, how verified. Draft until green. Use `gh`.
 - Never merge your own PR or enable auto-merge unless asked.
 - Pin every GitHub Action to a full commit SHA; `permissions: contents: read` by default.
 - Dependency updates are grouped and wait a few days after release. Auto-merge comes last,
   after branch protection, required checks and a scan gate.
+
+## Terminal, Rex and multi-agent
+- Use Rex (`rex`) in kitty for terminal sessions (windows = tabs, blocks = panes); never `tmux`, `herdr`, or Terminal.app. Target explicitly with `-s "$REX_BLOCK"`.
+- Interactive PIN, passphrase, or 2FA prompts open in a new tab (`rex new --window NAME`) in a Rex session you started, focused for the human. Never touch human sessions.
+- Never answer another agent's permission prompt, and never close, stop, rename, or send input to a Rex session or Agent Desk thread you did not start. Never broad-`pkill`.
+- Cross-agent skills live in `~/.agents/skills/`; repo workflows go in `.agents/skills/` (`disable-model-invocation: true`); `.claude/` holds Claude-only hooks and settings. Never install the same skill pack twice in one agent.
 
 ## CLI
 - `jq` for JSON. `curl -I` for headers.

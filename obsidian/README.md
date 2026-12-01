@@ -17,31 +17,36 @@ Git holds it all together. Every agent commits its own files the moment it finis
 | `vault-starter/` | The life vault: `AGENTS.md`, `0_MEMORY/` memory files, the `_agents/` workspace, numbered folders, templates, the pre-commit hook and lint config. |
 | `work-vault-starter/` | The work vault: type folders (technology, technique by MITRE tactic, research, tool, concept, prompts, projects), its `AGENTS.md`, templates, hook and lint config. |
 | `scripts/` | `vault-daily-push`, the evening push backstop, with launchd and systemd schedules. |
-| `config/.obsidian/` | App settings: appearance, core plugins, hotkeys, daily notes, templates, CSS snippets, and the list of community plugins. |
+| `config/.obsidian/` | App settings: appearance (`Atom` theme), core plugins, hotkeys, daily notes, templates, CSS snippets, core community plugin list, and sanitized `plugins/*/data.json` configs for Git, Linter, Homepage, Calendar, and Templater. |
 | `../skills/obsidian-*`, `../skills/build-study-guide` | Agent skills for working in a vault. |
 
-`./setup.sh --only obsidian --vault <folder>` installs the skills, creates the life vault (or adds the missing pieces to an existing one, never overwriting a note) and copies the settings. Add `--work-vault <folder>` for the work vault. In a vault that is already a git repo it offers to turn on the pre-commit hook.
+`./setup.sh --only obsidian --vault <folder>` installs the skills, creates the life vault (or adds the missing pieces to an existing one, never overwriting a note) and copies the settings. Add `--work-vault <folder>` for the work vault, and `--skills-dir ~/.agents/skills` if you use Codex or Antigravity. In a vault that is already a git repo it offers to turn on the pre-commit hook.
 
 ## Community plugins
 
-The settings list these plugins in `community-plugins.json`; Obsidian offers to install them
-from its community browser the first time you open the vault. Plugin code isn't bundled here,
-so you always get the current release from its author.
+`config/.obsidian/community-plugins.json` includes only the lean core set, and `config/.obsidian/plugins/*/data.json` ships sanitized working settings for the five plugins that need configuration (Obsidian Git rebase/autostash, Linter lint-on-save, Homepage opening `Home.md`, Calendar, and Templater). Plugin code itself isn't bundled here, so Obsidian installs the current release from each author.
 
-| Plugin | What I use it for |
+### Core (included in `community-plugins.json`)
+
+| Plugin | What it does | Config included |
+|---|---|---|
+| Obsidian Git | Commits and syncs on a timer while the app is open; agents commit their own edits. | Yes (`plugins/obsidian-git/data.json`) |
+| Linter | Keeps frontmatter and formatting consistent on save. | Yes (`plugins/obsidian-linter/data.json`) |
+| Templater | Runs the templates in `_obsidian/templates`. | Yes (`plugins/templater-obsidian/data.json`) |
+| Homepage | Opens `Home.md` on launch. | Yes (`plugins/homepage/data.json`) |
+| Calendar | Jumps to daily notes. | Yes (`plugins/calendar/data.json`) |
+| Tag Wrangler | Renames and merges tags. | Defaults |
+| Recent Files | Quick sidebar for recently opened notes (history is never shared). | Defaults |
+| Settings Search | Fast search across Obsidian settings. | Defaults |
+| URL into selection | Turns selected text into a link when pasting a URL. | Defaults |
+
+### Optional (drop-in if you want them)
+
+| Plugin | When to add it |
 |---|---|
-| Obsidian Git | Commits and syncs the vault on a timer; agents commit their own edits. |
-| Templater | The templates in `_obsidian/templates`. |
-| Calendar | Jump to daily notes. |
-| Homepage | Opens `Home.md` on launch. |
-| Linter | Keeps frontmatter and formatting consistent on save. |
-| Tag Wrangler | Rename and merge tags. |
-| Spaced Repetition | Flashcards for study notes. |
-| Reminder | Due dates on tasks. |
-| Table Editor, Text Format, Smart Typography, URL into selection | Editing comfort. |
-| Recent Files, Settings Search | Navigation. |
-| Pandoc, Print | Export to PDF and Word. |
-| Bible Reference | Scripture lookups in study notes. Drop it if you don't need it. |
+| Text Format | Extra text casing and whitespace helpers. |
+| Pandoc / Print | Exporting notes to PDF or Word from the Obsidian GUI. |
+| Bible Reference | Scripture lookups in study notes. |
 
 Install the official [obsidian-skills](https://github.com/obsidianmd/obsidian-skills) for agents (Obsidian markdown, Bases, JSON Canvas, the CLI, Defuddle). They are not bundled here, so you get the current release:
 
@@ -50,9 +55,15 @@ claude plugin marketplace add obsidianmd/obsidian-skills
 claude plugin install obsidian@obsidian-skills
 ```
 
-Other agents: `npx skills add https://github.com/obsidianmd/obsidian-skills`, or copy `plugins/obsidian/skills/*` into that agent's skills folder.
+For Codex, Antigravity (AGY), and other agents:
 
-Settings worth changing in the app: Files and links, Use [[Wikilinks]] on and Excluded files `_agents/`; Core plugins, Properties on; Linter, lint on save.
+```bash
+npx skills add https://github.com/obsidianmd/obsidian-skills
+```
+
+For headless sync or publish on servers and CI without the desktop app, use Obsidian Headless (`ob`).
+
+`config/.obsidian/app.json` already sets `useMarkdownLinks: false` (`[[Wikilinks]]`) and `userIgnoreFilters: ["_agents/", "_obsidian/"]`, and `core-plugins.json` enables Properties.
 
 ## Fonts
 

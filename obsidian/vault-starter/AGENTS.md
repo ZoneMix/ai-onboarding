@@ -6,7 +6,7 @@ domain: operations
 ---
 # AGENTS
 
-This vault is my personal notes and the shared, platform-neutral memory for every AI agent I use. It is plain markdown in a git repo, so any agent (Claude Code, Codex, a chat assistant, a scheduled bot) can read and write it. Read this file first and follow it exactly. `CLAUDE.md` imports it.
+This vault is my personal notes and the shared, platform-neutral memory for every AI agent I use. It is plain markdown in a git repo, so any agent (Claude Code, Codex, Antigravity / AGY, or an autonomous bot fleet running via Rex) can read and write it. Read this file first and follow it exactly. `CLAUDE.md` imports it.
 
 ## Load, in this order
 
@@ -71,7 +71,7 @@ A human note must read like something I wrote for myself: short, plain and linte
 - Significant events go as one dated line at the bottom of `0_MEMORY/Log/YYYY-MM.md`.
 - Never store secret values. Naming where a secret lives (a keychain item name) is fine.
 - No routine run noise ("checked, nothing new") in memory; run results go in `_agents/reports/`.
-- Folders an automation owns (daily notes a bot writes, for example) are written only through that automation. List them in `0_MEMORY/Agents.md`.
+- Folders an automation owns (daily notes a bot writes, for example) are written only through that automation's pinned CLI. List them in `0_MEMORY/Agents.md`.
 
 ## Git: commit often, push every day
 
@@ -80,7 +80,7 @@ The working tree is shared by every agent and the Obsidian Git plugin, which onl
 - Commit after each logical edit, from the vault root. Never end a session with your own changes uncommitted.
 - Push after every commit. A daily backstop (`vault-daily-push`, see the repo's `obsidian/scripts/`) pushes committed work that was missed; it never commits for you.
 - The tracked hook `.githooks/pre-commit` runs on every commit once you set `git config core.hooksPath .githooks`. It blocks secrets (gitleaks), files over 10 MB, and scratch or `working/` files outside `_agents/`. Never bypass it with `--no-verify`.
-- Commit messages: `<type>: <description>` (feat, fix, refactor, docs, test, chore); memory edits use `docs: memory <what>`.
+- Commit messages: `<type>: <description>` (feat, fix, refactor, docs, test, chore); memory edits use `docs: memory <what>`. Never add AI `Co-Authored-By:` or session trailers.
 
 When several agents share the vault:
 
