@@ -98,3 +98,13 @@ rules in `rules/` still apply as prose.
 - Scripts stay compatible with macOS's bash 3.2 and pass `shellcheck -x`.
 - Before every commit: `./scripts/install-hooks.sh --test-only`, `shellcheck -x setup.sh
   scripts/*.sh scripts/lib/*.sh`, and `gitleaks dir .`.
+
+## Agent skills
+
+### Issue tracker
+
+Local markdown files under `.scratch/<feature>/` (keep tracked content strictly generic with zero private infrastructure details). See `docs/agents/issue-tracker.md`.
+
+### Domain docs
+
+Single-context (`GLOSSARY.md` and `docs/adr/` at the repo root, created lazily). See `docs/agents/domain.md`.
