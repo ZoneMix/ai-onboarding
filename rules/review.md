@@ -6,8 +6,9 @@ Applies to reviewing a PR, a branch, your own diff, or commits that already land
 
 1. **Security:** injection, auth and permission gaps, secrets, unsafe deserialization, SSRF,
    path traversal, risky dependencies and workflow changes.
-2. **Bugs:** wrong logic, edge cases (empty, huge, concurrent, unicode), error paths, races,
-   resource leaks, broken contracts with callers.
+2. **Bugs and fidelity:** wrong logic, edge cases (empty, huge, concurrent, unicode), error paths, races,
+   resource leaks, broken contracts with callers, and unauthorized model-imposed restrictions or
+   silent preference-dropping buried in unrelated diffs (`skills/agent-fidelity-audit/`).
 3. **Clarity:** names, structure, dead code, tests that don't test anything, docs the change
    made wrong.
 

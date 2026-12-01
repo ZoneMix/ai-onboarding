@@ -36,8 +36,10 @@ It will show you the options, preview the changes and install what you choose.
 - **Settings** (`claude/settings.example.json`): matching deny rules, merged into yours.
 - **Skills** (`skills/`): `pr-review` reviews a PR or branch with severity and
   `file:line`; `lean-audit` keeps out dead code and junk tests; `instruction-audit` checks
-  that `AGENTS.md` still matches the code. Pass `--skills-dir ~/.agents/skills` to install
-  skills into the shared directory used by Codex and Antigravity.
+  that `AGENTS.md` still matches the code; `agent-fidelity-audit` audits codebases, git
+  history, and agent memory for unauthorized or model-invented restrictions. Pass
+  `--skills-dir ~/.agents/skills` to install skills into the shared directory used by Codex
+  and Antigravity.
 - **Multi-agent & skill stack guides** (`docs/`): how Claude Code, Codex, Antigravity (AGY),
   and an autonomous bot fleet share one machine with **Rex** and
   [Agent Desk](https://github.com/ZoneMix/agent-desk) (`docs/MULTI_AGENT_ARCHITECTURE.md`),

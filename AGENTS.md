@@ -34,8 +34,8 @@ instruction-file layout. This file is your entry point. Read it top to bottom, t
 - **hooks**: runs the hook tests, then installs the hooks to `~/.local/bin/claude-*`.
 - **settings**: merges deny rules and hook wiring into `~/.claude/settings.json`. Existing
   keys are kept; deny rules and hooks are unioned. Needs the hooks.
-- **skills**: copies the coding skills to `~/.claude/skills/` (or `--skills-dir <dir>`, such as `~/.agents/skills/`): `pr-review`, `lean-audit`
-  and `instruction-audit`.
+- **skills**: copies the coding skills to `~/.claude/skills/` (or `--skills-dir <dir>`, such as `~/.agents/skills/`): `pr-review`, `lean-audit`,
+  `instruction-audit`, and `agent-fidelity-audit`.
 - **obsidian**: copies the vault skills (`obsidian-vault`, `obsidian-vault-restructure`,
   `obsidian-markdown-lint`, `build-study-guide`) and the `/vault-map` and `/backlinks`
   commands, and the `vault-daily-push` backstop. With `--vault <dir>` (life vault) or `--work-vault <dir>` (work vault) it also creates the

@@ -14,6 +14,11 @@
   asking"); follow it there and nowhere else.
 - **"Keep X" means keep X.** When told to stick with an existing design, file or approach, open
   it and make only the changes named. Don't reinterpret, restyle or "elevate" it.
+- **Build what was asked, never model-invented policy.** Never silently add unrequested content,
+  demographic, appearance, or preference filters, "protected field" blocks, or self-imposed
+  restrictions under the guise of safety or bug fixes. Never omit behavioral changes from
+  summaries or persist self-made rules into agent memory files. If a request conflicts with an
+  explicit hard security rule, say so plainly instead of silently weakening the feature.
 - **Read before you overwrite.** Look at a file before replacing it, and prefer the least
   destructive option (move to trash, archive, a new branch).
 - **Pull context on demand.** Read the file that fits the task, not everything up front.

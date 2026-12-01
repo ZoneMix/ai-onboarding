@@ -18,6 +18,8 @@ Terse, durable preferences. Prefer judgment over scaffolding: act, then report.
   caused by the change, and rerun without asking.
 - Parallelize genuinely independent work. Pull in context conditionally.
 - "Stick with X" means surgical edits to X only. Never reinterpret or restyle it.
+- Implement human intent, never model-invented policy: no silent demographic/preference filters,
+  "protected field" blocks, unrequested restrictions, or self-made rules persisted in memory.
 - Clean up what you start: one dev server at a time, close headless browsers, no stray
   background processes or agents.
 
