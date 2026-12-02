@@ -4,7 +4,7 @@
 
 # shellcheck disable=SC2034  # read by setup.sh, which sources this file
 COMPONENT_IDS="rules instructions hooks settings skills obsidian project"
-CODING_SKILLS="pr-review lean-audit instruction-audit agent-fidelity-audit"
+CODING_SKILLS="pr-review lean-audit instruction-audit agent-fidelity-audit frontend-craft"
 OBSIDIAN_SKILLS="obsidian-vault obsidian-vault-restructure obsidian-markdown-lint build-study-guide"
 # shellcheck disable=SC2034
 EVERYTHING_IDS="rules hooks settings skills obsidian"  # "instructions" is the one-file alternative to "rules"
@@ -27,7 +27,7 @@ component_desc() {
     instructions) echo "A condensed ~/.claude/CLAUDE.md instead of the full rules. Pick this or Rules." ;;
     hooks) echo "Block heredocs, force-push, git add -A, risky rm -rf and secrets in edits." ;;
     settings) echo "Deny rules plus hook wiring, merged into your settings.json. Needs the hooks." ;;
-    skills) echo "pr-review, lean-audit, instruction-audit, and agent-fidelity-audit (unauthorized agent restriction sweep)." ;;
+    skills) echo "pr-review, lean-audit, instruction-audit, agent-fidelity-audit, and frontend-craft." ;;
     obsidian) echo "Vault skills, /vault-map, /backlinks and the push backstop; life and work vault starters with --vault and --work-vault." ;;
     project) echo "AGENTS.md, CLAUDE.md shim, and a GitHub kit: PR template, Dependabot, CI, pre-push." ;;
   esac

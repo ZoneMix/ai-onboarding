@@ -37,7 +37,9 @@ It will show you the options, preview the changes and install what you choose.
 - **Skills** (`skills/`): `pr-review` reviews a PR or branch with severity and
   `file:line`; `lean-audit` keeps out dead code and junk tests; `instruction-audit` checks
   that `AGENTS.md` still matches the code; `agent-fidelity-audit` audits codebases, git
-  history, and agent memory for unauthorized or model-invented restrictions. Pass
+  history, and agent memory for unauthorized or model-invented restrictions;
+  `frontend-craft` encodes visual token systems, WCAG contrast ledgers, non-spring CSS
+  motion, modal/popover focus systems, clean UI copy, and mechanical regression guards. Pass
   `--skills-dir ~/.agents/skills` to install skills into the shared directory used by Codex
   and Antigravity.
 - **Multi-agent & skill stack guides** (`docs/`): how Claude Code, Codex, Antigravity (AGY),
